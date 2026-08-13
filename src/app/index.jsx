@@ -8,6 +8,8 @@ import {
 import { router } from "expo-router";
 import splashImage from "@/assets/images/splash_img.png";
 
+import useAuth from "../hooks/useAuth";
+
 export default function SplashScreen() {
 
   // ==========================================
@@ -20,9 +22,15 @@ export default function SplashScreen() {
   const dot2 = useRef(new Animated.Value(0.3)).current;
   const dot3 = useRef(new Animated.Value(0.3)).current;
 
+  const {
+    isAuthenticated,
+    loading,
+  } = useAuth();
+
 
   useEffect(() => {
 
+    if (loading) return;
     // ==========================================
     // Function that controls the animation
     // of one dot.
@@ -73,14 +81,14 @@ export default function SplashScreen() {
 
     // ==========================================
     // Keep the splash screen visible for
-    // 2 seconds before moving to the dashboard.
-    //
-    // Later we'll replace this with
-    // session validation.
+    // 2 seconds before moving to any screen.
     // ==========================================
     const timer = setTimeout(() => {
-
-      router.replace("/(auth)/login");
+      if (isAuthenticated) {
+        router.replace("/dashboard");
+      } else {
+        router.replace("/login");
+      }
 
     }, 2000);
 
@@ -101,7 +109,7 @@ export default function SplashScreen() {
 
     };
 
-  }, []);
+  }, [loading, isAuthenticated]);
 
 
   return (

@@ -6,15 +6,73 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View
+  View,
+  Alert
 } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
 import styles from "@/assets/styles/signup.styles";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
-
+import useAuth from "../../hooks/useAuth";
+import React, { useState } from "react";
 
 export default function SignupScreen() {
+  const { signup } = useAuth();
+
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+
+  const handleSignup = async () => {
+    if (!username || !email || !password) {
+      Alert.alert(
+        "Missing information",
+        "Please fill in all fields."
+      );
+
+      return;
+    }
+
+    if (password.length < 6) {
+      Alert.alert(
+        "Invalid password",
+        "Password must be at least 6 characters."
+      );
+
+      return;
+    }
+
+    if (!email.includes("@")) {
+      Alert.alert(
+        "Invalid email",
+        "Please enter a valid email."
+      );
+
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await signup({
+        username,
+        email,
+        password,
+      });
+
+      router.replace("/dashboard");
+
+    } catch (error) {
+      Alert.alert(
+        "Registration failed",
+        error.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <View style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
@@ -41,6 +99,8 @@ export default function SignupScreen() {
                   placeholder="Your name"
                   placeholderTextColor={COLORS.textLight}
                   autoCapitalize="none"
+                  value={username}
+                  onChangeText={setUsername}
                 />
               </View>
             </View>
@@ -56,6 +116,8 @@ export default function SignupScreen() {
                   placeholderTextColor={COLORS.textLight}
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  value={email}
+                  onChangeText={setEmail}
                 />
               </View>
             </View>
@@ -70,14 +132,19 @@ export default function SignupScreen() {
                   placeholder="Enter your password"
                   placeholderTextColor={COLORS.textLight}
                   secureTextEntry
+                  value={password}
+                  onChangeText={setPassword}
                 />
 
               </View>
             </View>
           </View>
 
-          <TouchableOpacity style={styles.primaryButton}>
-            <Text style={styles.primaryButtonText}>Create Account</Text>
+          <TouchableOpacity style={styles.primaryButton} onPress={handleSignup}
+            disabled={loading}>
+            <Text style={styles.primaryButtonText}>{loading
+              ? "Creating account..."
+              : "Create Account"}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.footerRow}
@@ -92,5 +159,3 @@ export default function SignupScreen() {
     </View>
   );
 }
-
-// styles moved to `assets/styles/signup.styles.js`

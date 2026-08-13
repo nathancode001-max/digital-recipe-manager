@@ -8,14 +8,55 @@ import {
     TextInput,
     TouchableOpacity,
     View,
+    Alert
 } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
 
 import styles from "@/assets/styles/login.styles";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
+import React, { useState } from "react";
+import useAuth from "../../hooks/useAuth";
+
 
 export default function LoginScreen() {
+  const { login } = useAuth();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async () => {
+    if (!email || !password) {
+      Alert.alert(
+        "Missing information",
+        "Please enter your email and password."
+      );
+
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await login({
+        email,
+        password,
+      });
+
+      router.replace("/dashboard");
+
+    } catch (error) {
+      Alert.alert(
+        "Login failed",
+        error.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <View style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
@@ -40,6 +81,8 @@ export default function LoginScreen() {
                   placeholderTextColor={COLORS.textLight}
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  value={email}
+                  onChangeText={setEmail}
                 />
               </View>
             </View>
@@ -54,15 +97,18 @@ export default function LoginScreen() {
                   placeholder="Enter your password"
                   placeholderTextColor={COLORS.textLight}
                   secureTextEntry
+                  value={password}
+                  onChangeText={setPassword}
                 />
 
               </View>
             </View>
           </View>
 
-          <Pressable style={styles.primaryButton}>
-            <Text style={styles.primaryButtonText}>Sign In</Text>
-          </Pressable>
+          <TouchableOpacity style={styles.primaryButton} onPress={handleLogin}
+            disabled={loading}>
+            <Text style={styles.primaryButtonText}> {loading ? "Logging in..." : "Login"}</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.footerRow}
@@ -78,5 +124,3 @@ export default function LoginScreen() {
     </View>
   );
 }
-
-// styles moved to `assets/styles/login.styles.js`
