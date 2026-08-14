@@ -1,38 +1,46 @@
 import loginTopImage from "@/assets/images/login_top_img.png";
 import { COLORS } from "@/constants/colors";
 import {
-    ImageBackground,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-    Alert
+  ImageBackground,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
 } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
+import { useAlert } from "@/context/AlertContext";
 
 import styles from "@/assets/styles/login.styles";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import { useState } from "react";
 import useAuth from "../../hooks/useAuth";
 
 
 export default function LoginScreen() {
   const { login } = useAuth();
+  const { showAlert } = useAlert();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const [loading, setLoading] = useState(false);
 
+  
+
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert(
-        "Missing information",
-        "Please enter your email and password."
-      );
+      // Alert.alert(
+      //   "Missing information",
+      //   "Please enter your email and password."
+      // );
+
+      showAlert("Please enter your email and password.", "error");
 
       return;
     }
@@ -45,21 +53,33 @@ export default function LoginScreen() {
         password,
       });
 
+      // setAlert({
+      //   message: "Signin successfully!",
+      //   type: "success",
+      //   id: Date.now(),
+      // });
+      showAlert("Signin successfully!", "success");
       router.replace("/dashboard");
 
     } catch (error) {
-      Alert.alert(
-        "Login failed",
-        error.message
-      );
+      // Alert.alert(
+      //   "Login failed",
+      //   error.message
+      // );
+      showAlert(`Login failed: ${error.message}`, "error");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <View style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+    <KeyboardAvoidingView
+      style={styles.safeArea}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 20}
+    >
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <ImageBackground source={loginTopImage} style={styles.hero} resizeMode="cover">
           <View style={styles.heroOverlay} />
         </ImageBackground>
@@ -120,7 +140,8 @@ export default function LoginScreen() {
             <Text style={styles.footerLink}>Create an account</Text>
           </TouchableOpacity>
         </View>
-      </ScrollView>
-    </View>
+        </ScrollView>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 }

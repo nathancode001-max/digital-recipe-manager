@@ -2,22 +2,27 @@ import signupTopImage from "@/assets/images/signup_top_img.png";
 import { COLORS } from "@/constants/colors";
 import {
   ImageBackground,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   View,
-  Alert
 } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
 import styles from "@/assets/styles/signup.styles";
+import { useAlert } from "@/context/AlertContext";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
+import { useState } from "react";
 import useAuth from "../../hooks/useAuth";
-import React, { useState } from "react";
 
 export default function SignupScreen() {
   const { signup } = useAuth();
+  const { showAlert } = useAlert();
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -27,28 +32,19 @@ export default function SignupScreen() {
 
   const handleSignup = async () => {
     if (!username || !email || !password) {
-      Alert.alert(
-        "Missing information",
-        "Please fill in all fields."
-      );
+      showAlert("Please fill in all fields.", "error");
 
       return;
     }
 
     if (password.length < 6) {
-      Alert.alert(
-        "Invalid password",
-        "Password must be at least 6 characters."
-      );
+      showAlert("Password must be at least 6 characters.", "error");
 
       return;
     }
 
     if (!email.includes("@")) {
-      Alert.alert(
-        "Invalid email",
-        "Please enter a valid email."
-      );
+      showAlert("Please enter a valid email.", "error");
 
       return;
     }
@@ -62,20 +58,23 @@ export default function SignupScreen() {
         password,
       });
 
+      showAlert("Account created successfully!", "success");
       router.replace("/dashboard");
 
     } catch (error) {
-      Alert.alert(
-        "Registration failed",
-        error.message
-      );
+      showAlert(`Registration failed: ${error.message}`, "error");
     } finally {
       setLoading(false);
     }
   };
   return (
-    <View style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+    <KeyboardAvoidingView
+      style={styles.safeArea}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 20}
+    >
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <ImageBackground source={signupTopImage} style={styles.hero} resizeMode="cover">
           <View style={styles.heroOverlay} />
           <View style={styles.heroContainer}>
@@ -155,7 +154,8 @@ export default function SignupScreen() {
             <Text style={styles.footerLink}>Log in</Text>
           </TouchableOpacity>
         </View>
-      </ScrollView>
-    </View>
+        </ScrollView>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 }
