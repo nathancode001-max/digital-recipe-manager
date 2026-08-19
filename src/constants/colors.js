@@ -19,6 +19,7 @@ const recipeTheme = {
 
     favorite: "#FF6B00", // Favourite recipe
     icon: "#6D5A4F",  // General icons
+    statusBarStyle: "dark-content", // Status bar style for light backgrounds
 };
 
-export const COLORS = recipeTheme;
+export const COLORS = recipeTheme; 

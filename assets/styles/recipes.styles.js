@@ -1,0 +1,140 @@
+import { COLORS } from "@/constants/colors";
+import { StyleSheet } from "react-native";
+
+export default StyleSheet.create({
+    safeArea: {
+        flex: 1,
+        backgroundColor: COLORS.background,
+    },
+    scrollContent: {
+        paddingHorizontal: 20,
+        paddingBottom: 32,
+    },
+    searchContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: COLORS.card,
+        borderRadius: 12,
+        paddingHorizontal: 12,
+        paddingVertical: 10,
+        marginTop: 16,
+        marginBottom: 16,
+        borderWidth: 1,
+        borderColor: "#E8E8E8",
+    },
+    searchInput: {
+        flex: 1,
+        fontSize: 14,
+        color: COLORS.text,
+        marginLeft: 8,
+        padding: 0,
+    },
+    categoryScroll: {
+        marginBottom: 20,
+    },
+    categoryContainer: {
+        gap: 8,
+        paddingRight: 20,
+    },
+    listContent: {
+        paddingBottom: 8,
+    },
+    categoryButton: {
+        paddingHorizontal: 14,
+        paddingVertical: 8,
+        borderRadius: 12,
+        backgroundColor: COLORS.card,
+        borderWidth: 1,
+        borderColor: "#E8E8E8",
+    },
+    categoryButtonActive: {
+        backgroundColor: COLORS.primary,
+        borderColor: COLORS.primary,
+    },
+    categoryText: {
+        fontSize: 13,
+        fontWeight: "600",
+        color: COLORS.textLight,
+    },
+    categoryTextActive: {
+        color: COLORS.white,
+    },
+    card: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: COLORS.white,
+        borderRadius: 18,
+        padding: 14,
+        marginBottom: 14,
+        shadowColor: COLORS.shadow,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 10,
+        elevation: 3,
+        position: "relative",
+    },
+    imageWrap: {
+        width: 62,
+        height: 62,
+        borderRadius: 16,
+        overflow: "hidden",
+        marginRight: 14,
+        backgroundColor: "#F4F4F4",
+    },
+    recipeImage: {
+        width: "100%",
+        height: "100%",
+    },
+    cardContent: {
+        flex: 1,
+    },
+    cardHeaderRow: {
+        flexDirection: "row",
+        alignItems: "flex-start",
+        justifyContent: "space-between",
+        marginBottom: 8,
+        paddingRight: 28,
+    },
+    cardTitle: {
+        flex: 1,
+        fontSize: 16,
+        fontWeight: "700",
+        color: COLORS.text,
+        marginRight: 12,
+    },
+    favoriteButton: {
+        position: "absolute",
+        top: -4,
+        right: -6,
+        width: 30,
+        height: 30,
+        borderRadius: 15,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#FFF7F2",
+    },
+    metaRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 8,
+    },
+    metaText: {
+        fontSize: 12,
+        color: COLORS.textLight,
+        fontWeight: "600",
+    },
+    tagWrap: {
+        backgroundColor: "#FFF3EB",
+        borderRadius: 999,
+        paddingHorizontal: 9,
+        paddingVertical: 5,
+        borderWidth: 1,
+        borderColor: "rgba(255, 107, 0, 0.12)",
+    },
+    tagText: {
+        color: COLORS.primary,
+        fontSize: 11,
+        fontWeight: "700",
+    },
+});
