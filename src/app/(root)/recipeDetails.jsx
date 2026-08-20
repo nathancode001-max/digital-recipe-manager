@@ -1,57 +1,80 @@
+import styles from "@/assets/styles/recipeDetails.styles";
+import NavigationHeader from "@/components/NavigationHeader";
 import { COLORS } from "@/constants/colors";
+import { useAlert } from "@/context/AlertContext";
+import { formatDate } from "@/lib/utils";
 import Ionicons from "@react-native-vector-icons/ionicons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
+  Alert,
   Image,
   ScrollView,
-  Text,
   StyleSheet,
+  Text,
   TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
-import NavigationHeader from "@/components/NavigationHeader";
-import styles from "@/assets/styles/recipeDetails.styles"; 
-
-const recipe = {
-  title: "Creamy Alfredo Pasta",
-  type: "Dinner",
-  rating: "4.8",
-  reviews: "120 reviews",
-  image:
-    "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1200&q=80",
-  details: [
-    { icon: "time-outline", label: "Prep", value: "25m" },
-    { icon: "flame-outline", label: "Cook", value: "30m" },
-    { icon: "stats-chart-outline", label: "Level", value: "Easy" },
-    { icon: "people-outline", label: "Serves", value: "2" },
-  ],
-  ingredients: [
-    "200g fettuccine pasta",
-    "1 tbsp olive oil",
-    "2 cloves garlic, minced",
-    "1 cup heavy cream",
-    "1/2 cup grated Parmesan cheese",
-  ],
-  instructions: [
-    "Boil the fettuccine in salted water until al dente, then drain and set aside.",
-    "Warm olive oil in a skillet and sauté the garlic until fragrant.",
-    "Pour in the heavy cream and simmer gently for 2 to 3 minutes.",
-    "Stir in the Parmesan cheese until the sauce becomes smooth and creamy.",
-    "Combine the pasta with the sauce, toss well, and serve immediately.",
-  ],
-};
+import useRecipes from "../../hooks/useRecipes";
 
 export default function RecipeDetailsScreen() {
+  const { id } = useLocalSearchParams();
+  const { recipes, toggleFavourite, deleteRecipe } = useRecipes();
+  const router = useRouter();
+  const { showAlert } = useAlert();
   const [activeTab, setActiveTab] = useState("Ingredients");
-  const [saved, setSaved] = useState(false);
   const [checked, setChecked] = useState({});
+
+  const recipe = recipes.find((item) => item.id === id);
+
+  if (!recipe) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <NavigationHeader title="Recipe Details" />
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyStateText}>Recipe not found.</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   const tabs = ["Ingredients", "Instructions"];
 
   const toggleCheck = (index) =>
     setChecked((prev) => ({ ...prev, [index]: !prev[index] }));
+
+  const handleEdit = () => {
+    router.push({
+      pathname: "/addRecipe",
+      params: { id: recipe.id },
+    });
+  };
+
+  const handleDelete = () => {
+    Alert.alert(
+      "Delete recipe",
+      `Are you sure you want to delete ${recipe.title}?`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await deleteRecipe(recipe.id);
+              showAlert("Recipe deleted successfully.", "success");
+              router.replace("/recipes");
+            } catch (error) {
+              console.log("Delete recipe error:", error);
+              showAlert("Unable to delete the recipe.", "error");
+            }
+          },
+        },
+      ]
+    );
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -62,11 +85,17 @@ export default function RecipeDetailsScreen() {
       >
         {/* Hero */}
         <View style={styles.heroWrap}>
-          <Image
-            source={{ uri: recipe.image }}
-            style={styles.heroImage}
-            resizeMode="cover"
-          />
+          {recipe.image ? (
+            <Image
+              source={{ uri: recipe.image }}
+              style={styles.heroImage}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={styles.heroPlaceholder}>
+              <Ionicons name="restaurant" size={48} color={COLORS.primary} />
+            </View>
+          )}
           <LinearGradient
             colors={[
               "rgba(0,0,0,0.15)",
@@ -80,13 +109,13 @@ export default function RecipeDetailsScreen() {
 
           <TouchableOpacity
             style={styles.saveButton}
-            onPress={() => setSaved((s) => !s)}
+            onPress={() => toggleFavourite(recipe.id)}
             activeOpacity={0.85}
           >
             <Ionicons
-              name={saved ? "heart" : "heart-outline"}
+              name={recipe.isFavourite ? "heart" : "heart-outline"}
               size={18}
-              color={saved ? COLORS.primary : COLORS.text}
+              color={recipe.isFavourite ? COLORS.primary : COLORS.text}
             />
           </TouchableOpacity>
 
@@ -100,17 +129,39 @@ export default function RecipeDetailsScreen() {
 
         {/* Sheet overlapping up into the hero */}
         <View style={styles.sheet}>
-          <View style={styles.ratingRow}>
-            <Ionicons name="star" size={15} color={COLORS.primary} />
-            <Text style={styles.ratingValue}>{recipe.rating}</Text>
-            <Text style={styles.ratingCount}>({recipe.reviews})</Text>
+          <View style={styles.metaRow}>
+            <View style={styles.metaItem}>
+              <View style={styles.metaIcon}>
+                <Ionicons name="calendar-outline" size={15} color={COLORS.primary} />
+              </View>
+              <View>
+                <Text style={styles.metaLabel}>Created</Text>
+                <Text style={styles.metaValue}>{formatDate(recipe.createdAt)}</Text>
+              </View>
+            </View>
+
+            {recipe.updatedAt ? (
+              <>
+                <View style={styles.metaDivider} />
+
+                <View style={styles.metaItem}>
+                  <View style={styles.metaIcon}>
+                    <Ionicons name="create-outline" size={15} color={COLORS.primary} />
+                  </View>
+                  <View>
+                    <Text style={styles.metaLabel}>Updated</Text>
+                    <Text style={styles.metaValue}>{formatDate(recipe.updatedAt)}</Text>
+                  </View>
+                </View>
+              </>
+            ) : null}
           </View>
 
           <View style={styles.statsGrid}>
-            {recipe.details.map((detail) => (
+            {(recipe.details || []).map((detail) => (
               <View key={detail.label} style={styles.statChip}>
                 <Ionicons name={detail.icon} size={17} color={COLORS.primary} />
-                <Text style={styles.statValue}>{detail.value}</Text>
+                <Text style={styles.statValue}>{["Prep", "Cook"].includes(detail.label) ? `${detail.value}min` : `${detail.value}`}</Text>
                 <Text style={styles.statLabel}>{detail.label}</Text>
               </View>
             ))}
@@ -141,7 +192,7 @@ export default function RecipeDetailsScreen() {
 
           {activeTab === "Ingredients" ? (
             <View style={styles.listSection}>
-              {recipe.ingredients.map((item, index) => {
+              {(recipe.ingredients || []).map((item, index) => {
                 const isChecked = !!checked[index];
                 return (
                   <TouchableOpacity
@@ -174,7 +225,7 @@ export default function RecipeDetailsScreen() {
             </View>
           ) : (
             <View style={styles.listSection}>
-              {recipe.instructions.map((step, index) => (
+              {(recipe.instructions || []).map((step, index) => (
                 <View key={step} style={styles.stepRow}>
                   <View style={styles.stepBadge}>
                     <Text style={styles.stepBadgeText}>{index + 1}</Text>
@@ -188,9 +239,21 @@ export default function RecipeDetailsScreen() {
       </ScrollView>
 
       <View style={styles.ctaWrap}>
-        <TouchableOpacity style={styles.ctaButton} activeOpacity={0.9}>
-          <Ionicons name="trash" size={17} color={COLORS.white} />
-          <Text style={styles.ctaText}>Start cooking</Text>
+        <TouchableOpacity
+          style={[styles.ctaButton, styles.editButton]}
+          onPress={handleEdit}
+          activeOpacity={0.9}
+        >
+          <Ionicons name="create-outline" size={17} color={COLORS.white} />
+          <Text style={styles.ctaText}>Edit</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.ctaButton, styles.deleteButton]}
+          onPress={handleDelete}
+          activeOpacity={0.9}
+        >
+          <Ionicons name="trash-outline" size={17} color={COLORS.white} />
+          <Text style={styles.ctaText}>Delete</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

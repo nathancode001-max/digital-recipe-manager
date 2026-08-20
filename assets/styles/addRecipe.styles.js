@@ -1,5 +1,5 @@
 import { COLORS } from "@/constants/colors";
-import {StyleSheet} from "react-native";
+import { StyleSheet } from "react-native";
 
 export default StyleSheet.create({
     safeArea: {
@@ -146,6 +146,41 @@ export default StyleSheet.create({
     },
     timeField: {
         flex: 1,
+    },
+    pickerHost: {
+        height: 48,
+        borderWidth: 1,
+        borderColor: COLORS.border,
+        borderRadius: 12,
+        overflow: "hidden",
+        backgroundColor: COLORS.card,
+    },
+    counter: {
+        height: 48,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        borderWidth: 1,
+        borderColor: COLORS.border,
+        borderRadius: 12,
+        paddingHorizontal: 6,
+        backgroundColor: COLORS.card,
+    },
+    counterButton: {
+        width: 36,
+        height: 36,
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 8,
+        backgroundColor: COLORS.background,
+    },
+    counterButtonDisabled: {
+        opacity: 0.5,
+    },
+    counterValue: {
+        fontSize: 16,
+        fontWeight: "600",
+        color: COLORS.text,
     },
 
     // Save button

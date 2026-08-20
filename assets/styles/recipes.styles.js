@@ -39,6 +39,12 @@ export default StyleSheet.create({
     listContent: {
         paddingBottom: 8,
     },
+    emptyText: {
+        color: COLORS.textLight,
+        fontSize: 14,
+        textAlign: "center",
+        paddingVertical: 24,
+    },
     categoryButton: {
         paddingHorizontal: 14,
         paddingVertical: 8,

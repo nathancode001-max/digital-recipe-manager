@@ -2,6 +2,7 @@ import AlertBox from "@/components/AlertBox";
 import { AlertProvider, useAlert } from "@/context/AlertContext";
 import { Stack } from "expo-router";
 import AuthProvider from "../context/AuthContext";
+import { RecipeProvider } from "../context/RecipeContext";
 
 function AppContent() {
   const { alert } = useAlert();
@@ -25,9 +26,11 @@ function AppContent() {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <AlertProvider>
-        <AppContent />
-      </AlertProvider>
+      <RecipeProvider>
+        <AlertProvider>
+          <AppContent />
+        </AlertProvider>
+      </RecipeProvider>
     </AuthProvider>
   );
 }

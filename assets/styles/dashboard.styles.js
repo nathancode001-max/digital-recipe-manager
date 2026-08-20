@@ -9,6 +9,7 @@ export default StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 20,
     paddingBottom: 32,
+    flexGrow: 1,
   },
 
   /* ---------------- GREETING ---------------- */
@@ -106,6 +107,33 @@ export default StyleSheet.create({
     gap: 14,
     justifyContent: "space-between",
   },
+  recentList: {
+    flex: 1,
+  },
+  recentListContent: {
+    flexGrow: 1,
+  },
+  emptyRecentList: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    paddingHorizontal: 20,
+    paddingVertical: 28,
+  },
+  emptyRecentTitle: {
+    color: COLORS.text,
+    fontSize: 15,
+    fontWeight: "700",
+    marginTop: 8,
+  },
+  emptyRecentText: {
+    color: COLORS.textLight,
+    fontSize: 13,
+    marginTop: 4,
+    textAlign: "center",
+  },
   recentCard: {
     flex: 1,
     maxWidth: "48%",
@@ -129,6 +157,13 @@ export default StyleSheet.create({
     borderRadius: 14,
     borderWidth: 2,
     borderColor: COLORS.white,
+  },
+  imagePlaceholder: {
+    width: "100%",
+    height: 160,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF3EB",
   },
   cookTimeBadge: {
     position: "absolute",

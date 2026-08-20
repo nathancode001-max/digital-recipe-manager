@@ -3,77 +3,54 @@ import styles from "@/assets/styles/dashboard.styles";
 import CustomHeader from "@/components/CustomHeader";
 import FloatingAddButton from "@/components/FloatingAddButton";
 import { COLORS } from "@/constants/colors";
+import Ionicons from "@react-native-vector-icons/ionicons";
+import { useRouter } from "expo-router";
 import {
   FlatList,
   Image,
   ScrollView,
-  StatusBar,
   Text,
   TouchableOpacity,
   View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import useAuth from "../../hooks/useAuth";
+import useRecipes from "../../hooks/useRecipes";
+
 const STATS = [
   {
     label: "Total Recipes",
-    value: "24",
     icon: "book-outline",
     statBg: "#E8F5E9",
     InnerColor: COLORS.success,
   },
   {
     label: "Favourites",
-    value: "8",
     icon: "heart",
     statBg: "#FFEBEE",
     InnerColor: COLORS.error,
   },
   {
     label: "Categories",
-    value: "6",
     icon: "grid-outline",
     statBg: "#FFEBEE",
     InnerColor: COLORS.warning,
   },
 ];
-
-const RECENT_RECIPES = [
-  {
-    id: "1",
-    title: "Spaghetti Bolognese",
-    image: "https://images.unsplash.com/photo-1622973536968-3ead9e780960?w=400&q=80",
-    cookTime: "40 min",
-    cat: "Drink"
-  },
-  {
-    id: "2",
-    title: "Chicken Curry",
-    image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80",
-    cookTime: "35 min",
-    cat: "Lunch"
-  },
-  {
-    id: "3",
-    title: "Pancakes",
-    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80",
-    cookTime: "15 min",
-    cat: "other"
-
-  },
-  {
-    id: "4",
-    title: "Grilled Salmon",
-    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80",
-    cookTime: "25 min",
-    cat: "Lunch"
-
-  },
-];
-import { useRouter } from "expo-router";
-
 export default function DashboardScreen() {
   const router = useRouter();
+  const { user } = useAuth();
+  const { recipes } = useRecipes();
+  const favouriteCount = recipes.filter((recipe) => recipe.isFavourite).length;
+  const categoryCount = new Set(recipes.map((recipe) => recipe.type).filter(Boolean)).size;
+  const recentRecipes = [...recipes]
+    .sort((firstRecipe, secondRecipe) =>
+      new Date(secondRecipe.createdAt) - new Date(firstRecipe.createdAt)
+    )
+    .slice(0, 4);
+
+  const statValues = [recipes.length, favouriteCount, categoryCount];
+  
   return (
     <SafeAreaView style={styles.safeArea}>
       {/* <StatusBar barStyle={COLORS.statusBarStyle} /> */}
@@ -87,9 +64,9 @@ export default function DashboardScreen() {
         {/* Greeting banner */}
         <View style={styles.greetingCard}>
           <View style={styles.greetingTextWrap}>
-            <Text style={styles.greetingTitle}>Hi, nathaniel 👋</Text>
+            <Text style={styles.greetingTitle}>Hi, {user?.username} 👋</Text>
             <Text style={styles.greetingSubtitle}>
-              Let's cook something amazing today!
+              Let&apos;s cook something amazing today!
             </Text>
 
             {/* <TouchableOpacity style={styles.recipeButton}>
@@ -104,14 +81,14 @@ export default function DashboardScreen() {
 
         {/* Stats grid */}
         <View style={styles.statsGrid}>
-          {STATS.map((stat) => (
+          {STATS.map((stat, index) => (
             <View key={stat.label} style={styles.statCard}>
               <View style={styles.statTextWrap}>
                 <Text style={styles.statLabel}>{stat.label}</Text>
                 <View style={[styles.statWrap, { backgroundColor: stat.statBg }]}>
                   <View style={[styles.statInnerWrap, { backgroundColor: stat.InnerColor }]}></View>
                 </View>
-                <Text style={styles.statValue}>{stat.value}</Text>
+                <Text style={styles.statValue}>{statValues[index]}</Text>
               </View>
             </View>
           ))}
@@ -120,28 +97,37 @@ export default function DashboardScreen() {
         {/* Recently added */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Recently Added</Text>
-          <TouchableOpacity activeOpacity={0.7} onPress={() => router.push("/recipeDetails")}>
+          <TouchableOpacity activeOpacity={0.7} onPress={() => router.push("/recipes")}>
             <Text style={styles.viewAll}>View All</Text>
           </TouchableOpacity>
         </View>
 
         <FlatList
-          data={RECENT_RECIPES}
+          data={recentRecipes}
+          style={styles.recentList}
+          contentContainerStyle={styles.recentListContent}
           numColumns={2}
           columnWrapperStyle={styles.recentGrid}
           scrollEnabled={false}
           renderItem={({ item: recipe }) => (
             <TouchableOpacity style={styles.recentCard} activeOpacity={0.85}>
               <View style={styles.recentImageWrap}>
-                <Image
-                  source={{ uri: recipe.image }}
-                  style={styles.recentImage}
-                  resizeMode="cover"
-                />
+                {recipe.image ? (
+                  <Image
+                    source={{ uri: recipe.image }}
+                    style={styles.recentImage}
+                    resizeMode="cover"
+                  />
+                ) : (
+                  <View style={styles.imagePlaceholder}>
+                    <Ionicons name="restaurant" size={30} color={COLORS.primary} />
+                  </View>
+                )}
                 <View style={styles.cookTimeBadge}>
                     <Ionicons name="time-outline" size={13} color="#555454" />
                   <Text style={styles.cookTimeText}>
-                    {recipe.cookTime}</Text>
+                    {`${recipe.details?.find((detail) => detail.label === "Cook")?.value || "-"}min`}
+                    </Text>
                 </View>
               </View>
               <View style={styles.recentInfoWrap}>
@@ -150,12 +136,21 @@ export default function DashboardScreen() {
                 </Text>
                 <View style={styles.catWrap}>
                 <Text style={styles.recentCat}>
-                  {recipe.cat}
+                  {recipe.type}
                 </Text>
                 </View>
               </View>
             </TouchableOpacity>
           )}
+          ListEmptyComponent={
+            <View style={styles.emptyRecentList}>
+              <Ionicons name="restaurant-outline" size={28} color={COLORS.primary} />
+              <Text style={styles.emptyRecentTitle}>No recipes yet</Text>
+              <Text style={styles.emptyRecentText}>
+                Add your first recipe to see it here.
+              </Text>
+            </View>
+          }
           keyExtractor={(item) => item.id}
         />
 

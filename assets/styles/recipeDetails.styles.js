@@ -22,6 +22,13 @@ export default StyleSheet.create({
         height: "100%",
         position: "absolute",
     },
+    heroPlaceholder: {
+        width: "100%",
+        height: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#FFF3EB",
+    },
     saveButton: {
         position: "absolute",
         top: 16,
@@ -73,20 +80,49 @@ export default StyleSheet.create({
         paddingHorizontal: 18,
         paddingTop: 20,
     },
-    ratingRow: {
+    metaRow: {
         flexDirection: "row",
         alignItems: "center",
-        gap: 6,
-        marginBottom: 16,
+        backgroundColor: COLORS.card,
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: COLORS.border,
+        marginBottom: 18,
+        paddingHorizontal: 12,
+        paddingVertical: 11,
     },
-    ratingValue: {
-        fontSize: 14,
+    metaItem: {
+        flex: 1,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+    },
+    metaIcon: {
+        width: 30,
+        height: 30,
+        borderRadius: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: COLORS.background,
+    },
+    metaLabel: {
+        fontSize: 10,
         fontWeight: "600",
-        color: COLORS.text,
-    },
-    ratingCount: {
-        fontSize: 13,
         color: COLORS.textLight,
+        textTransform: "uppercase",
+        letterSpacing: 0.5,
+        marginBottom: 2,
+    },
+    metaValue: {
+        fontSize: 12,
+        fontWeight: "700",
+        color: COLORS.textLight,
+    },
+    metaDivider: {
+        width: 1,
+        height: 30,
+        backgroundColor: COLORS.border,
+        marginHorizontal: 8,
     },
 
     statsGrid: {
@@ -145,6 +181,17 @@ export default StyleSheet.create({
 
     listSection: {
         paddingBottom: 8,
+    },
+    emptyState: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 24,
+    },
+    emptyStateText: {
+        fontSize: 16,
+        fontWeight: "600",
+        color: COLORS.textLight,
     },
 
     // Ingredients
@@ -212,8 +259,11 @@ export default StyleSheet.create({
         left: 18,
         right: 18,
         bottom: 18,
+        flexDirection: "row",
+        gap: 10,
     },
     ctaButton: {
+        flex: 1,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
@@ -226,6 +276,12 @@ export default StyleSheet.create({
         shadowOpacity: 0.2,
         shadowRadius: 10,
         elevation: 5,
+    },
+    editButton: {
+        backgroundColor: COLORS.primary,
+    },
+    deleteButton: {
+        backgroundColor: COLORS.error,
     },
     ctaText: {
         fontSize: 15,

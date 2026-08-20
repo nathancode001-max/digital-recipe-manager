@@ -1,17 +1,18 @@
+import styles from "@/assets/styles/favourites.styles";
 import CustomHeader from "@/components/CustomHeader";
 import FloatingAddButton from "@/components/FloatingAddButton";
+import RecipeCard from "@/components/RecipeCard";
 import { COLORS } from "@/constants/colors";
 import Ionicons from "@react-native-vector-icons/ionicons";
-import { ScrollView, StatusBar, Text, TouchableOpacity, View, FlatList } from "react-native";
+import { FlatList, ScrollView, StatusBar, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import styles from "@/assets/styles/favourites.styles";
-import RecipeCard from "@/components/RecipeCard";
-import { RECIPES } from "../(root)/recipes";
-
-const FAVORITES = RECIPES;
+import useRecipes from "../../hooks/useRecipes";
 
 
 export default function FavouritesScreen() {
+  const { recipes } = useRecipes();
+  const favoriteRecipes = recipes.filter((recipe) => recipe.isFavourite);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle={COLORS.statusBarStyle} />
@@ -22,14 +23,15 @@ export default function FavouritesScreen() {
           <Text style={styles.heading}>Your favorite picks</Text>
           <View style={styles.favoriteBadge}>
             <Ionicons name="heart" size={14} color={COLORS.white} />
-            <Text style={styles.favoriteText}>{FAVORITES.length}</Text>
+            <Text style={styles.favoriteText}>{favoriteRecipes.length}</Text>
           </View>
         </View>
 
         <FlatList
-          data={FAVORITES}
+          data={favoriteRecipes}
           keyExtractor={(item) => item.id + item.title}
           renderItem={({ item }) => <RecipeCard recipe={item} />}
+          ListEmptyComponent={<Text style={styles.emptyText}>No favourite recipes yet.</Text>}
           contentContainerStyle={styles.listContent}
           scrollEnabled={false}
           showsVerticalScrollIndicator={false}
