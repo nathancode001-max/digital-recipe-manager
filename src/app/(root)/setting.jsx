@@ -4,8 +4,9 @@ import { COLORS } from '@/constants/colors'
 import Ionicons from '@react-native-vector-icons/ionicons'
 import { router } from "expo-router"
 import { useState } from 'react'
-import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native'
+import { Alert, Platform, Pressable, ScrollView, Switch, Text, View } from 'react-native'
 import { SafeAreaView } from "react-native-safe-area-context"
+import { useAlert } from "../../context/AlertContext"
 import { useRecipeContext } from "../../context/RecipeContext"
 import useAuth from "../../hooks/useAuth"
 
@@ -17,19 +18,27 @@ export default function SettingScreen() {
             logout,
         } = useAuth();
     const { clearAllRecipes } = useRecipeContext();
+    const { showAlert } = useAlert();
+
+    const confirmAction = (title, message, onConfirm) => {
+        if (Platform.OS === "web") {
+            if (globalThis.confirm(`${title}\n\n${message}`)) {
+                onConfirm();
+            }
+            return;
+        }
+
+        Alert.alert(title, message, [
+            { text: "Cancel", style: "cancel" },
+            { text: "Confirm", style: "destructive", onPress: onConfirm },
+        ]);
+    };
 
     const handleLogout = () => {
-        Alert.alert("Logout", "Are you sure you want to logout?", [
-            { text: "Cancel", style: "cancel", },
-            {
-                text: "Logout", style: "destructive", onPress: () => {
-                    // Clear the saved session
-                    logout();
-                    // Go back to login
-                    router.replace("/login");
-                }
-            }
-        ]);
+        confirmAction("Logout", "Are you sure you want to logout?", () => {
+            logout();
+            router.replace("/login");
+        });
     }
 
     const handleClearAllData = () => {
@@ -37,50 +46,43 @@ export default function SettingScreen() {
             return;
         }
 
-        Alert.alert(
+        confirmAction(
             "Clear All Data",
             "Are you sure you want to delete all of your recipes? This cannot be undone.",
-            [
-                { text: "Cancel", style: "cancel" },
-                {
-                    text: "Clear All",
-                    style: "destructive",
-                    onPress: async () => {
-                        try {
-                            await clearAllRecipes();
-                            Alert.alert("Data Cleared", "All of your recipes have been deleted.");
-                        } catch {
-                            Alert.alert("Error", "Unable to clear your recipes. Please try again.");
-                        }
-                    },
-                },
-            ]
+            async () => {
+                try {
+                    await clearAllRecipes();
+                    showAlert("All of your recipes have been deleted.", "success");
+                } catch {
+                    showAlert("Unable to clear your recipes. Please try again.", "error");
+                }
+            }
         );
     }
 
     const handleChangePassword = () => {
         // TODO: Implement change password logic
-        Alert.alert("Info", "This feature will be available soon!");
+        showAlert("This feature will be available soon!", "success");
     }
 
     const handleStorageUsage = () => {
         // TODO: Implement storage usage logic
-        Alert.alert("Info", "This feature will be available soon!");
+        showAlert("This feature will be available soon!", "success");
     }
 
     const handleExportRecipe = () => {
         // TODO: Implement export recipe logic
-        Alert.alert("Info", "This feature will be available soon!");
+        showAlert("This feature will be available soon!", "success");
     }
 
     const handleManageCat = () => {
         // TODO: Implement manage category logic
-        Alert.alert("Info", "This feature will be available soon!")
+        showAlert("This feature will be available soon!", "success");
     }
 
     const handleAbout = () => {
         // TODO: Navigate to about screen
-        Alert.alert("Info", "This feature will be available soon!")
+        showAlert("This feature will be available soon!", "success");
     }
 
     return (

@@ -1,17 +1,18 @@
-import React from "react";
-import {
-    View,
-    Text,
-    StyleSheet,
-    Image,
-    TouchableOpacity,
-    ScrollView,
-    Alert,
-} from "react-native";
-import { Drawer } from "expo-router/drawer";
+import { COLORS } from "@/constants/colors";
+import { useAlert } from "@/context/AlertContext";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { router, usePathname } from "expo-router";
-import { COLORS } from "@/constants/colors";
+import { Drawer } from "expo-router/drawer";
+import {
+    Alert,
+    Image,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from "react-native";
 import useAuth from "../../hooks/useAuth";
 const appIcon = require("@/assets/images/icon.png");
 
@@ -22,15 +23,22 @@ export default function DrawerLayout() {
     } = useAuth();
 
     const handleLogout = async () => {
+        const confirmLogout = () => {
+            logout();
+            router.replace("/login");
+        };
+
+        if (Platform.OS === "web") {
+            if (globalThis.confirm("Are you sure you want to logout?")) {
+                confirmLogout();
+            }
+            return;
+        }
+
         Alert.alert("Logout", "Are you sure you want to logout?", [
             { text: "Cancel", style: "cancel", },
             {
-                text: "Logout", style: "destructive", onPress: () => {
-                    // Clear the saved session
-                    logout();
-                    // Go back to login
-                    router.replace("/login");
-                }
+                text: "Logout", style: "destructive", onPress: confirmLogout,
             }
         ]);
     };
@@ -155,13 +163,14 @@ function CustomDrawerContent({
     user,
     onLogout,
 }) {
+    const { showAlert } = useAlert();
     const firstLetter = user?.username
         ? user.username.charAt(0).toUpperCase()
         : "U";
 
     const handle_Help_and_Support = () => {
         // TODO: Implement change password logic
-        Alert.alert("Info", "This feature will be available soon!");
+        showAlert("This feature will be available soon!", "success");
     }   
 
     return (

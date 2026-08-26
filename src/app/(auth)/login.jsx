@@ -2,14 +2,12 @@ import loginTopImage from "@/assets/images/login_top_img.png";
 import { COLORS } from "@/constants/colors";
 import {
   ImageBackground,
-  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
   View,
 } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
@@ -78,8 +76,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 20}
     >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <ImageBackground source={loginTopImage} style={styles.hero} resizeMode="cover">
           <View style={styles.heroOverlay} />
         </ImageBackground>
@@ -140,8 +137,7 @@ export default function LoginScreen() {
             <Text style={styles.footerLink}>Create an account</Text>
           </TouchableOpacity>
         </View>
-        </ScrollView>
-      </TouchableWithoutFeedback>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

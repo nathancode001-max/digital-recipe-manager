@@ -1,16 +1,14 @@
 import signupTopImage from "@/assets/images/signup_top_img.png";
 import { COLORS } from "@/constants/colors";
 import {
-  ImageBackground,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
+    ImageBackground,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
 import styles from "@/assets/styles/signup.styles";
@@ -73,8 +71,7 @@ export default function SignupScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 20}
     >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <ImageBackground source={signupTopImage} style={styles.hero} resizeMode="cover">
           <View style={styles.heroOverlay} />
           <View style={styles.heroContainer}>
@@ -154,8 +151,7 @@ export default function SignupScreen() {
             <Text style={styles.footerLink}>Log in</Text>
           </TouchableOpacity>
         </View>
-        </ScrollView>
-      </TouchableWithoutFeedback>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

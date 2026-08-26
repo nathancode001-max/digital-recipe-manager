@@ -66,7 +66,8 @@ export default StyleSheet.create({
   },
 
   input: {
-    width: "100%",
+    flex: 1,
+    minWidth: 0,
     height: 28,
     padding: 0,
     margin: 0,

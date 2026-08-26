@@ -8,13 +8,14 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  Alert,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
+    Alert,
+    Image,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import useRecipes from "../../hooks/useRecipes";
@@ -53,6 +54,24 @@ export default function RecipeDetailsScreen() {
   };
 
   const handleDelete = () => {
+    const deleteConfirmed = async () => {
+      try {
+        await deleteRecipe(recipe.id);
+        showAlert("Recipe deleted successfully.", "success");
+        router.replace("/recipes");
+      } catch (error) {
+        console.log("Delete recipe error:", error);
+        showAlert("Unable to delete the recipe.", "error");
+      }
+    };
+
+    if (Platform.OS === "web") {
+      if (globalThis.confirm(`Are you sure you want to delete ${recipe.title}?`)) {
+        deleteConfirmed();
+      }
+      return;
+    }
+
     Alert.alert(
       "Delete recipe",
       `Are you sure you want to delete ${recipe.title}?`,
@@ -61,16 +80,7 @@ export default function RecipeDetailsScreen() {
         {
           text: "Delete",
           style: "destructive",
-          onPress: async () => {
-            try {
-              await deleteRecipe(recipe.id);
-              showAlert("Recipe deleted successfully.", "success");
-              router.replace("/recipes");
-            } catch (error) {
-              console.log("Delete recipe error:", error);
-              showAlert("Unable to delete the recipe.", "error");
-            }
-          },
+          onPress: deleteConfirmed,
         },
       ]
     );

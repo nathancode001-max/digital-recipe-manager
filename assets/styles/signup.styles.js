@@ -17,7 +17,7 @@ export default StyleSheet.create({
   },
   heroOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.18)",
+    // backgroundColor: "rgba(0,0,0,0.18)",
   },
   heroContainer: {
     paddingHorizontal: 24,
@@ -69,7 +69,8 @@ export default StyleSheet.create({
   },
 
   input: {
-    width: "100%",
+    flex: 1,
+    minWidth: 0,
     height: 28,
     padding: 0,
     margin: 0,
