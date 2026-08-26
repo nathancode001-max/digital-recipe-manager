@@ -24,18 +24,18 @@ export default StyleSheet.create({
   },
   heroTitle: {
     color: COLORS.text,
-    fontSize: 30,
+    fontSize: 24,
     fontWeight: "700",
     marginBottom: 6,
   },
   heroSubtitle: {
     color: COLORS.text,
-    fontSize: 17,
+    fontSize: 14,
     lineHeight: 20,
   },
   content: {
     paddingHorizontal: 24,
-    paddingTop: 28,
+    paddingTop: 10,
     paddingBottom: 40,
   },
 
@@ -63,7 +63,7 @@ export default StyleSheet.create({
   },
 
   inputLabel: {
-    fontSize: 17,
+    fontSize: 13,
     color: COLORS.textLight,
     marginBottom: 5,
   },
@@ -73,7 +73,7 @@ export default StyleSheet.create({
     height: 28,
     padding: 0,
     margin: 0,
-    fontSize: 17,
+    fontSize: 14,
     color: COLORS.text,
     marginLeft: 10,
   },
@@ -90,7 +90,7 @@ export default StyleSheet.create({
   },
   primaryButtonText: {
     color: COLORS.white,
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: "700",
   },
   footerRow: {
@@ -101,11 +101,11 @@ export default StyleSheet.create({
   },
   footerText: {
     color: COLORS.textLight,
-    fontSize: 17,
+    fontSize: 14,
   },
   footerLink: {
     color: COLORS.primary,
-    fontSize: 17,
+    fontSize: 14,
     fontWeight: "700",
   },
 });
