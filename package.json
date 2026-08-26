@@ -1,5 +1,5 @@
 {
-  "name": "digital-recipe-manager",
+  "name": "Food Plus",
   "main": "expo-router/entry",
   "version": "1.0.0",
   "dependencies": {

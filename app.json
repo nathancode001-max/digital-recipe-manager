@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Digital-Recipe-Manager",
-    "slug": "Digital-Recipe-Manager",
+    "name": "Food Plus",
+    "slug": "Food-Plus",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "digitalrecipemanager",
+    "scheme": "foodplus",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

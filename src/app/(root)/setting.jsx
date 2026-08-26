@@ -1,11 +1,13 @@
 import styles from '@/assets/styles/setting.styles'
+import NavigationHeader from "@/components/NavigationHeader"
 import { COLORS } from '@/constants/colors'
 import Ionicons from '@react-native-vector-icons/ionicons'
+import { router } from "expo-router"
 import { useState } from 'react'
 import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native'
-import { SafeAreaView } from "react-native-safe-area-context";
-import useAuth from "../../hooks/useAuth";
-import NavigationHeader from "@/components/NavigationHeader";
+import { SafeAreaView } from "react-native-safe-area-context"
+import { useRecipeContext } from "../../context/RecipeContext"
+import useAuth from "../../hooks/useAuth"
 
 export default function SettingScreen() {
     const [autoSaveEnabled, setAutoSaveEnabled] = useState(true)
@@ -14,6 +16,7 @@ export default function SettingScreen() {
             user,
             logout,
         } = useAuth();
+    const { clearAllRecipes } = useRecipeContext();
 
     const handleLogout = () => {
         Alert.alert("Logout", "Are you sure you want to logout?", [
@@ -30,32 +33,54 @@ export default function SettingScreen() {
     }
 
     const handleClearAllData = () => {
-        // TODO: Implement clear all data logic
+        if (!user) {
+            return;
+        }
+
+        Alert.alert(
+            "Clear All Data",
+            "Are you sure you want to delete all of your recipes? This cannot be undone.",
+            [
+                { text: "Cancel", style: "cancel" },
+                {
+                    text: "Clear All",
+                    style: "destructive",
+                    onPress: async () => {
+                        try {
+                            await clearAllRecipes();
+                            Alert.alert("Data Cleared", "All of your recipes have been deleted.");
+                        } catch {
+                            Alert.alert("Error", "Unable to clear your recipes. Please try again.");
+                        }
+                    },
+                },
+            ]
+        );
     }
 
     const handleChangePassword = () => {
         // TODO: Implement change password logic
-        Alert.alert("info", "This feature will be added soon!")
+        Alert.alert("Info", "This feature will be available soon!");
     }
 
     const handleStorageUsage = () => {
         // TODO: Implement storage usage logic
-        Alert.alert("info", "This feature will be added soon!")
+        Alert.alert("Info", "This feature will be available soon!");
     }
 
     const handleExportRecipe = () => {
         // TODO: Implement export recipe logic
-        Alert.alert("info", "This feature will be added soon!")
+        Alert.alert("Info", "This feature will be available soon!");
     }
 
     const handleManageCat = () => {
         // TODO: Implement manage category logic
-        Alert.alert("info", "This feature will be added soon!")
+        Alert.alert("Info", "This feature will be available soon!")
     }
 
     const handleAbout = () => {
         // TODO: Navigate to about screen
-        Alert.alert("info", "This feature will be added soon!")
+        Alert.alert("Info", "This feature will be available soon!")
     }
 
     return (

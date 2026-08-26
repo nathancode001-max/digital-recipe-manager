@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { router } from "expo-router";
 import splashImage from "@/assets/images/splash_img.png";
-
+import { COLORS } from "@/constants/colors";
 import useAuth from "../hooks/useAuth";
 
 export default function SplashScreen() {
@@ -144,7 +144,7 @@ export default function SplashScreen() {
             width: 7,
             height: 7,
             borderRadius: 4,
-            backgroundColor: "#333",
+            backgroundColor: COLORS.background,
             opacity: dot1,
           }}
         />
@@ -155,7 +155,7 @@ export default function SplashScreen() {
             width: 7,
             height: 7,
             borderRadius: 4,
-            backgroundColor: "#333",
+            backgroundColor: COLORS.background,
             opacity: dot2,
           }}
         />
@@ -166,7 +166,7 @@ export default function SplashScreen() {
             width: 7,
             height: 7,
             borderRadius: 4,
-            backgroundColor: "#333",
+            backgroundColor: COLORS.background,
             opacity: dot3,
           }}
         />

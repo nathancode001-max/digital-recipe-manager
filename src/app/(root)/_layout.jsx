@@ -161,7 +161,7 @@ function CustomDrawerContent({
 
     const handle_Help_and_Support = () => {
         // TODO: Implement change password logic
-        Alert.alert("info", "This feature will be added soon!")
+        Alert.alert("Info", "This feature will be available soon!");
     }   
 
     return (
